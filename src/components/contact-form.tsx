@@ -1,18 +1,5 @@
-"use client";
-
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import * as z from "zod";
-
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -22,174 +9,124 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
-import { useToast } from "@/hooks/use-toast";
-import { Loader2 } from "lucide-react";
-import { useState } from "react";
-
-const formSchema = z.object({
-  nom: z.string().min(2, {
-    message: "Le nom doit comporter au moins 2 caractères.",
-  }),
-  prenom: z.string().min(2, {
-    message: "Le prénom doit comporter au moins 2 caractères.",
-  }),
-  email: z.string().email({
-    message: "Veuillez saisir une adresse e-mail valide.",
-  }),
-  motifContact: z.string({
-    required_error: "Veuillez sélectionner un motif de contact.",
-  }),
-  message: z.string().min(10, {
-    message: "Le message doit comporter au moins 10 caractères.",
-  }),
-});
-
+import { Mail, User, Send } from "lucide-react";
 
 export default function ContactForm() {
-    const [isLoading, setIsLoading] = useState(false);
-    const { toast } = useToast();
-
-    const form = useForm<z.infer<typeof formSchema>>({
-        resolver: zodResolver(formSchema),
-        defaultValues: {
-            nom: "",
-            prenom: "",
-            email: "",
-            motifContact: undefined,
-            message: "",
-        },
-    });
-
-    async function onSubmit(values: z.infer<typeof formSchema>) {
-        setIsLoading(true);
-
-        // Simulation d'un envoi pour l'export statique
-        await new Promise(resolve => setTimeout(resolve, 1000));
-
-        try {
-          // En mode statique, on simule l'envoi réussi
-          console.log("Message de contact reçu :", values);
-
-          toast({
-            title: "Message envoyé avec succès ! 📧",
-            description: "Nous avons bien reçu votre message. Nous vous répondrons dans les plus brefs délais.",
-          });
-          form.reset({ nom: "", prenom: "", email: "", motifContact: undefined, message: "" });
-        } catch (error: any) {
-          toast({
-            variant: "destructive",
-            title: "Erreur",
-            description: "Une erreur s'est produite lors de l'envoi du message.",
-          });
-        } finally {
-          setIsLoading(false);
-        }
-    }
-
   return (
     <Card className="border-primary/50 border-2 shadow-xl shadow-primary/10">
         <CardHeader>
-            <CardTitle className="font-headline text-2xl">Nous contacter</CardTitle>
+            <CardTitle className="font-headline text-2xl flex items-center gap-2">
+              <Mail className="w-6 h-6 text-primary" />
+              Nous contacter
+            </CardTitle>
             <CardDescription>Remplissez le formulaire ci-dessous pour nous envoyer un message.</CardDescription>
         </CardHeader>
-        <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)}>
-                {/* Formulaire simplifié pour export statique */}
 
-                <CardContent className="space-y-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <FormField
-                          control={form.control}
-                          name="prenom"
-                          render={({ field }) => (
-                              <FormItem>
-                              <FormLabel>Prénom</FormLabel>
-                              <FormControl>
-                                  <Input placeholder="Prénom" name="prenom" {...field} />
-                              </FormControl>
-                              <FormMessage />
-                              </FormItem>
-                          )}
-                      />
-                      <FormField
-                          control={form.control}
-                          name="nom"
-                          render={({ field }) => (
-                              <FormItem>
-                              <FormLabel>Nom</FormLabel>
-                              <FormControl>
-                                  <Input placeholder="Nom" name="nom" {...field} />
-                              </FormControl>
-                              <FormMessage />
-                              </FormItem>
-                          )}
-                      />
-                    </div>
-                    <FormField
-                        control={form.control}
-                        name="email"
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormLabel>Email</FormLabel>
-                            <FormControl>
-                                <Input type="email" placeholder="prenom.nom@example.com" name="email" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                    />
-                    <FormField
-                        control={form.control}
-                        name="motifContact"
-                        render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>Motif de contact</FormLabel>
-                                <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
-                                    <FormControl>
-                                    <SelectTrigger>
-                                        <SelectValue placeholder="Sélectionnez un motif" />
-                                    </SelectTrigger>
-                                    </FormControl>
-                                    <SelectContent>
-                                    <SelectItem value="partenariat">Partenariat</SelectItem>
-                                    <SelectItem value="sponsoring">Sponsoring</SelectItem>
-                                    <SelectItem value="information">Demande d'information</SelectItem>
-                                    <SelectItem value="support">Support technique</SelectItem>
-                                    <SelectItem value="autre">Autre</SelectItem>
-                                    </SelectContent>
-                                </Select>
-                                <FormMessage />
-                            </FormItem>
-                        )}
-                    />
-                    <FormField
-                        control={form.control}
-                        name="message"
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormLabel>Message</FormLabel>
-                            <FormControl>
-                                <Textarea
-                                    placeholder="Votre message..."
-                                    className="min-h-[120px]"
-                                    name="message"
-                                    {...field}
-                                />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                    />
-                </CardContent>
-                <CardFooter>
-                    <Button type="submit" className="w-full" disabled={isLoading}>
-                        {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                        {isLoading ? "Envoi en cours..." : "Envoyer le message"}
-                    </Button>
-                </CardFooter>
-            </form>
-        </Form>
+        {/* Formulaire HTML pur détecté automatiquement par Netlify */}
+        <form
+          name="contact"
+          method="POST"
+          data-netlify="true"
+          data-netlify-honeypot="bot-field"
+          action="/merci"
+        >
+          {/* Protection anti-spam Netlify */}
+          <input type="hidden" name="form-name" value="contact" />
+          <p className="hidden">
+            <label>
+              Ne pas remplir : <input name="bot-field" />
+            </label>
+          </p>
+
+          <CardContent className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label htmlFor="prenom" className="text-sm font-medium flex items-center gap-2">
+                    <User className="w-4 h-4 text-primary" />
+                    Prénom *
+                  </label>
+                  <Input
+                    id="prenom"
+                    name="prenom"
+                    type="text"
+                    placeholder="Votre prénom"
+                    required
+                    className="w-full"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label htmlFor="nom" className="text-sm font-medium flex items-center gap-2">
+                    <User className="w-4 h-4 text-primary" />
+                    Nom *
+                  </label>
+                  <Input
+                    id="nom"
+                    name="nom"
+                    type="text"
+                    placeholder="Votre nom"
+                    required
+                    className="w-full"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label htmlFor="email" className="text-sm font-medium flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-primary" />
+                  Email *
+                </label>
+                <Input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="votre.email@example.com"
+                  required
+                  className="w-full"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label htmlFor="motif" className="text-sm font-medium">
+                  Motif de contact *
+                </label>
+                <Select name="motif" required>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Sélectionnez un motif" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="partenariat">Partenariat</SelectItem>
+                    <SelectItem value="sponsoring">Sponsoring</SelectItem>
+                    <SelectItem value="information">Demande d'information</SelectItem>
+                    <SelectItem value="support">Support technique</SelectItem>
+                    <SelectItem value="autre">Autre</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="space-y-2">
+                <label htmlFor="message" className="text-sm font-medium">
+                  Message *
+                </label>
+                <Textarea
+                  id="message"
+                  name="message"
+                  placeholder="Votre message..."
+                  className="min-h-[120px] w-full"
+                  required
+                />
+              </div>
+          </CardContent>
+
+          <div className="p-6 pt-0">
+              <Button type="submit" className="w-full group">
+                <Send className="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform" />
+                Envoyer le message
+              </Button>
+              <p className="text-xs text-muted-foreground mt-2 text-center">
+                * Champs obligatoires
+              </p>
+          </div>
+        </form>
     </Card>
   );
 }

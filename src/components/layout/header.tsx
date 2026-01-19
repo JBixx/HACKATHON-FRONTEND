@@ -156,38 +156,28 @@ const Header = () => {
     ];
   };
 
-  // Fonction de navigation optimisée
-  const handleNavigation = async (href: string, isAnchor: boolean = false) => {
+  // Fonction de navigation optimisée et simplifiée
+  const handleNavigation = async (href: string) => {
     setIsNavigating(true);
 
     try {
-      if (isAnchor) {
-        const targetId = href.replace('/#', '');
+      // Détecter si c'est un lien d'ancre
+      if (href.startsWith('/#') || href.startsWith('#')) {
+        const targetId = href.replace('/#', '').replace('#', '');
         const currentPath = window.location.pathname;
 
         if (currentPath !== '/') {
           // Navigation vers la page principale avec ancre
           await router.push('/');
-          // Attendre que la page se charge
+          // Attendre un peu plus sur mobile pour le chargement
+          const delay = window.innerWidth < 768 ? 300 : 100;
           setTimeout(() => {
-            const targetElement = document.getElementById(targetId);
-            if (targetElement) {
-              targetElement.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-              });
-            }
+            scrollToSection(targetId);
             setIsNavigating(false);
-          }, 100);
+          }, delay);
         } else {
           // Déjà sur la page principale, scroller vers l'ancre
-          const targetElement = document.getElementById(targetId);
-          if (targetElement) {
-            targetElement.scrollIntoView({
-              behavior: 'smooth',
-              block: 'start'
-            });
-          }
+          scrollToSection(targetId);
           setIsNavigating(false);
         }
       } else {
@@ -198,6 +188,21 @@ const Header = () => {
     } catch (error) {
       console.error('Navigation error:', error);
       setIsNavigating(false);
+    }
+  };
+
+  // Fonction utilitaire pour scroller vers une section
+  const scrollToSection = (targetId: string) => {
+    const targetElement = document.getElementById(targetId);
+    if (targetElement) {
+      // Ajustement pour le header fixe
+      const headerHeight = 80; // Hauteur approximative du header
+      const offsetTop = targetElement.offsetTop - headerHeight;
+
+      window.scrollTo({
+        top: offsetTop,
+        behavior: 'smooth'
+      });
     }
   };
 
@@ -256,22 +261,7 @@ const Header = () => {
                     onClick={(e) => {
                       if (link.href.startsWith('/#')) {
                         e.preventDefault();
-                        const targetId = link.href.replace('/#', '');
-                        const currentPath = window.location.pathname;
-
-                        if (currentPath !== '/') {
-                          // Si on n'est pas sur la page principale, rediriger vers la page principale avec l'ancre
-                          window.location.href = link.href;
-                        } else {
-                          // Si on est sur la page principale, scroller vers l'ancre
-                          const targetElement = document.getElementById(targetId);
-                          if (targetElement) {
-                            targetElement.scrollIntoView({
-                              behavior: 'smooth',
-                              block: 'start'
-                            });
-                          }
-                        }
+                        handleNavigation(link.href);
                       }
                     }}
                   >
@@ -279,11 +269,6 @@ const Header = () => {
                       isActive ? 'text-primary' : ''
                     }`} />
                     <span>{link.label}</span>
-                    {link.badge && (
-                      <Badge variant="secondary" className="text-xs px-1.5 py-0.5 bg-accent/20 text-accent">
-                        {link.badge}
-                      </Badge>
-                      )}
                     </Link>
 
                   {/* Tooltip */}
@@ -361,24 +346,7 @@ const Header = () => {
                             setIsMenuOpen(false);
                             if (link.href.startsWith('/#')) {
                               e.preventDefault();
-                              const targetId = link.href.replace('/#', '');
-                              const currentPath = window.location.pathname;
-
-                              if (currentPath !== '/') {
-                                // Si on n'est pas sur la page principale, rediriger vers la page principale avec l'ancre
-                                window.location.href = link.href;
-                              } else {
-                                // Si on est sur la page principale, scroller vers l'ancre
-                                setTimeout(() => {
-                                  const targetElement = document.getElementById(targetId);
-                                  if (targetElement) {
-                                    targetElement.scrollIntoView({
-                                      behavior: 'smooth',
-                                      block: 'start'
-                                    });
-                                  }
-                                }, 300); // Délai pour fermer le menu
-                              }
+                              handleNavigation(link.href);
                             }
                           }}
                         >
@@ -390,11 +358,6 @@ const Header = () => {
                           <div className="flex-1">
                             <div className="flex items-center gap-2">
                               <span className="font-medium">{link.label}</span>
-                              {link.badge && (
-                                <Badge variant="secondary" className="text-xs px-2 py-0.5">
-                                  {link.badge}
-                                </Badge>
-                              )}
                             </div>
                             <p className="text-xs text-muted-foreground mt-1">{link.description}</p>
                           </div>
