@@ -81,9 +81,15 @@ const Header = () => {
 
       // Optimiser les interactions utilisateur avec préchargement intelligent
       const optimizeInteractions = () => {
-        // Précharger les pages au hover des liens avec un délai minimal
+        // Précharger les pages au hover des liens de navigation
         const navLinks = document.querySelectorAll('nav a[href^="/"], a[href^="/"]');
         navLinks.forEach(link => {
+          // Vérifier que l'élément n'est pas dans un dropdown
+          if (link.closest('[data-radix-popover-content]') ||
+              link.closest('[role="menu"]')) {
+            return; // Ignorer les éléments dans les menus déroulants
+          }
+
           let hoverTimeout: NodeJS.Timeout;
 
           link.addEventListener('mouseenter', () => {

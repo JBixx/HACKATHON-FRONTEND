@@ -16,7 +16,7 @@ export default function NotFoundPage() {
         <section className="relative flex items-center justify-center min-h-screen overflow-hidden pt-16 xs:pt-12 sm:pt-20">
           <BackgroundParticles />
           <div className="relative z-10 text-center px-3 xs:px-3 sm:px-4 max-w-4xl mx-auto">
-            <Card className="bg-card/80 backdrop-blur-sm border-primary/20 shadow-2xl">
+            <Card className="bg-gradient-to-br from-card/90 to-card/70 backdrop-blur-md border-primary/30 border-2 shadow-2xl shadow-primary/20">
               <CardHeader className="text-center pb-3 xs:pb-2 sm:pb-4">
                 <div className="mx-auto w-20 h-20 xs:w-16 xs:h-16 sm:w-24 sm:h-24 md:w-32 md:h-32 bg-primary/10 rounded-full flex items-center justify-center mb-4 xs:mb-3 sm:mb-6">
                   <AlertTriangle className="w-10 h-10 xs:w-8 xs:h-8 sm:w-12 sm:h-12 md:w-16 md:h-16 text-primary" />

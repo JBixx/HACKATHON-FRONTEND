@@ -16,7 +16,7 @@ export default function MerciPage() {
         <section className="relative flex items-center justify-center min-h-screen overflow-hidden pt-20">
           <BackgroundParticles />
           <div className="relative z-10 text-center px-4 max-w-2xl mx-auto">
-            <Card className="bg-card/80 backdrop-blur-sm border-primary/20 shadow-xl">
+            <Card className="bg-gradient-to-br from-card/90 to-card/70 backdrop-blur-md border-primary/30 border-2 shadow-2xl shadow-primary/20">
               <CardHeader className="text-center">
                 <div className="mx-auto w-20 h-20 bg-green-500/10 rounded-full flex items-center justify-center mb-6">
                   <CheckCircle className="w-12 h-12 text-green-500" />

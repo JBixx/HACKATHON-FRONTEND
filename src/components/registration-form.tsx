@@ -88,7 +88,7 @@ export default function ContactForm() {
     }
 
   return (
-    <Card className="border-primary/50 border-2 shadow-xl shadow-primary/10">
+    <Card className="border-primary/30 border-2 shadow-2xl shadow-primary/15 bg-gradient-to-br from-card/80 to-card/60 backdrop-blur-sm">
         <CardHeader>
             <CardTitle className="font-headline text-2xl">Nous contacter</CardTitle>
             <CardDescription>Remplissez le formulaire ci-dessous pour nous envoyer un message.</CardDescription>

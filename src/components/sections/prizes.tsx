@@ -7,18 +7,23 @@ import { useEvent } from "@/context/event-context";
 
 const PrizeCard = ({ place, amount, color, elevation }: {place: string, amount: string, color: string, elevation: string}) => (
   <Card className={cn(
-    "prize-card bg-card/50 border-border/20 text-center transition-transform duration-300 shadow-lg hover:shadow-xl w-full min-h-[140px] xs:min-h-[120px] sm:min-h-[160px] md:min-h-[180px] lg:min-h-[200px] p-3 xs:p-2 sm:p-4 md:p-6",
+    "prize-card relative bg-gradient-to-br from-card/60 to-card/80 backdrop-blur-sm border border-primary/10 text-center transition-all duration-500 ease-out shadow-xl hover:shadow-2xl w-full min-h-[180px] xs:min-h-[160px] sm:min-h-[200px] md:min-h-[220px] lg:min-h-[240px] p-6 xs:p-4 sm:p-6 md:p-8",
+    "hover:bg-gradient-to-br hover:from-card/70 hover:to-card/90 hover:border-primary/20 hover:-translate-y-2",
+    "before:absolute before:inset-0 before:bg-gradient-to-br before:from-primary/5 before:to-accent/5 before:rounded-lg before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-500",
     elevation,
-    "hover:scale-105"
+    "group cursor-pointer"
     )}>
-    <CardHeader className="pb-1.5 xs:pb-1 sm:pb-2 md:pb-3">
-      <div className="mx-auto bg-card p-1.5 xs:p-1 sm:p-2 md:p-3 rounded-full border-2 border-primary/20 w-14 h-14 xs:w-10 xs:h-10 sm:w-16 sm:h-16 md:w-20 md:h-20 flex items-center justify-center">
-        <Trophy className={cn("trophy-icon w-6 h-6 xs:w-5 xs:h-5 sm:w-8 sm:h-8 md:w-10 md:h-10", color)} strokeWidth={1.5} />
+    {/* Glow effect */}
+    <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-xl" />
+
+    <CardHeader className="pb-4 xs:pb-3 sm:pb-4 md:pb-6 relative z-10">
+      <div className="mx-auto bg-gradient-to-br from-card to-card/80 p-3 xs:p-2 sm:p-3 md:p-4 rounded-2xl border border-primary/15 shadow-lg w-20 h-20 xs:w-16 xs:h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+        <Trophy className={cn("trophy-icon w-10 h-10 xs:w-8 xs:h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 drop-shadow-sm", color)} strokeWidth={1.5} />
       </div>
     </CardHeader>
-    <CardContent className="pt-0.5 xs:pt-0 sm:pt-1 md:pt-2">
-      <CardTitle className={cn("font-headline text-base xs:text-sm sm:text-lg md:text-xl leading-tight", color)}>{place}</CardTitle>
-      <p className="prize-amount text-lg xs:text-base sm:text-xl md:text-2xl font-bold mt-0.5 xs:mt-0 sm:mt-1 md:mt-2 text-foreground leading-tight">{amount}</p>
+    <CardContent className="pt-2 xs:pt-1 sm:pt-2 md:pt-3 relative z-10">
+      <CardTitle className={cn("font-headline text-lg xs:text-base sm:text-xl md:text-2xl leading-tight font-semibold", color)}>{place}</CardTitle>
+      <p className="prize-amount text-xl xs:text-lg sm:text-2xl md:text-3xl font-bold mt-2 xs:mt-1.5 sm:mt-2 md:mt-3 text-foreground leading-tight tracking-wide">{amount}</p>
     </CardContent>
   </Card>
 );
@@ -51,18 +56,18 @@ const PrizesSection = () => {
     ];
 
   return (
-    <section id="prizes" className="py-16 xs:py-12 sm:py-20 md:py-32">
-      <div className="container mx-auto px-3 xs:px-3 sm:px-4 md:px-6 lg:px-8">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="font-headline text-xl xs:text-lg sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold leading-tight">
+    <section id="prizes" className="py-20 xs:py-16 sm:py-24 md:py-32">
+      <div className="container mx-auto px-4 xs:px-4 sm:px-6 md:px-8 lg:px-12">
+        <div className="max-w-4xl mx-auto text-center mb-12 xs:mb-8 sm:mb-12 md:mb-16">
+          <h2 className="font-headline text-2xl xs:text-xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight">
             Des Prix à Gagner
           </h2>
-          <p className="mt-2 xs:mt-1.5 sm:mt-3 md:mt-4 text-sm xs:text-xs sm:text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+          <p className="mt-4 xs:mt-3 sm:mt-4 md:mt-6 text-base xs:text-sm sm:text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto px-4">
             La compétition sera rude, mais les récompenses en valent la peine.
             Voici ce que les meilleures équipes remporteront.
           </p>
         </div>
-        <div className="mt-10 xs:mt-6 sm:mt-12 md:mt-16 grid grid-cols-1 xs:grid-cols-1 sm:grid-cols-3 gap-4 xs:gap-3 sm:gap-6 md:gap-8 max-w-5xl mx-auto items-center">
+        <div className="mt-8 xs:mt-6 sm:mt-10 md:mt-12 grid grid-cols-1 xs:grid-cols-1 sm:grid-cols-3 gap-8 xs:gap-6 sm:gap-8 md:gap-12 lg:gap-16 max-w-6xl mx-auto items-center px-4 xs:px-2 sm:px-4">
             {prizesData.map((prize) => (
                 <div key={prize.place} className={cn("flex justify-center", prize.order)}>
                     <PrizeCard

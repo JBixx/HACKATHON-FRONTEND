@@ -36,7 +36,7 @@ const AnnouncementsSection: React.FC = () => {
     return (
       <section id="announcements" className="py-20 md:py-32">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <Card className="max-w-2xl mx-auto">
+          <Card className="max-w-2xl mx-auto bg-gradient-to-br from-card/90 to-card/70 backdrop-blur-md border-primary/30 border-2 shadow-2xl shadow-primary/20">
             <CardHeader className="text-center">
               <CardTitle className="text-2xl font-headline">Annonces</CardTitle>
               <CardDescription>
@@ -72,7 +72,7 @@ const AnnouncementsSection: React.FC = () => {
                 key={a.id}
                 className="group hover:shadow-xl hover:shadow-primary/10 transition-all duration-500 border-l-4 border-l-primary/50 hover:border-l-primary bg-card hover:bg-card/95 transform hover:-translate-y-1"
               >
-                <CardHeader className="pb-3">
+                <CardHeader className="pb-3 bg-gradient-to-r from-primary/5 to-accent/5 rounded-t-lg">
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
                       <div className="w-8 h-8 bg-gradient-to-br from-primary/20 to-primary/10 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">

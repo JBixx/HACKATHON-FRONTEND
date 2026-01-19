@@ -26,7 +26,7 @@ export default function ResultsPage() {
 
         <section className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 pb-32 -mt-16">
           <div className="text-center text-muted-foreground py-16">
-            <Card className="max-w-2xl mx-auto bg-card/80 backdrop-blur-sm border-primary/20">
+            <Card className="max-w-2xl mx-auto bg-gradient-to-br from-card/90 to-card/70 backdrop-blur-md border-primary/30 border-2 shadow-2xl shadow-primary/20">
               <CardHeader>
                 <Award className="w-16 h-16 mx-auto text-primary mb-4" />
                 <CardTitle>Résultats à venir</CardTitle>

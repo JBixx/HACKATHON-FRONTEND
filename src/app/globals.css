@@ -281,4 +281,53 @@
   .prize-card .prize-amount {
     font-size: 1.75rem !important;
   }
+
+  /* Améliorations générales des cartes */
+  .card, [class*="card"] {
+    margin-bottom: 1rem !important;
+    border-radius: 1rem !important;
+  }
+}
+
+/* Améliorations générales des cartes pour tous les écrans */
+.card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 1rem;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+/* Styles spécifiques pour les cartes de prix */
+.prize-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.prize-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.prize-card:hover::before {
+  opacity: 1;
+}
+
+/* Améliorations générales des cartes */
+@media (max-width: 768px) {
+  .card {
+    transition: all 0.2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-1px);
+  }
 }

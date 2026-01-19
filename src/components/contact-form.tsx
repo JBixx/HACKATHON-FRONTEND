@@ -2,18 +2,11 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Mail, User, Send } from "lucide-react";
 
 export default function ContactForm() {
   return (
-    <Card className="border-primary/50 border-2 shadow-xl shadow-primary/10">
+    <Card className="border-primary/30 border-2 shadow-2xl shadow-primary/15 bg-gradient-to-br from-card/80 to-card/60 backdrop-blur-sm">
         <CardHeader>
             <CardTitle className="font-headline text-2xl flex items-center gap-2">
               <Mail className="w-6 h-6 text-primary" />
@@ -83,24 +76,6 @@ export default function ContactForm() {
                   required
                   className="w-full"
                 />
-              </div>
-
-              <div className="space-y-2">
-                <label htmlFor="motif" className="text-sm font-medium">
-                  Motif de contact *
-                </label>
-                <Select name="motif" required>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Sélectionnez un motif" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="partenariat">Partenariat</SelectItem>
-                    <SelectItem value="sponsoring">Sponsoring</SelectItem>
-                    <SelectItem value="information">Demande d'information</SelectItem>
-                    <SelectItem value="support">Support technique</SelectItem>
-                    <SelectItem value="autre">Autre</SelectItem>
-                  </SelectContent>
-                </Select>
               </div>
 
               <div className="space-y-2">
