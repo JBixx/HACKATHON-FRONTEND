@@ -5,25 +5,38 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { useEvent } from "@/context/event-context";
 
-const PrizeCard = ({ place, amount, color, elevation }: {place: string, amount: string, color: string, elevation: string}) => (
+const PrizeCard = ({ place, color, elevation, glowColor }: {place: string, color: string, elevation: string, glowColor?: string}) => (
   <Card className={cn(
-    "prize-card relative bg-gradient-to-br from-card/60 to-card/80 backdrop-blur-sm border border-primary/10 text-center transition-all duration-500 ease-out shadow-xl hover:shadow-2xl w-full min-h-[180px] xs:min-h-[160px] sm:min-h-[200px] md:min-h-[220px] lg:min-h-[240px] p-6 xs:p-4 sm:p-6 md:p-8",
-    "hover:bg-gradient-to-br hover:from-card/70 hover:to-card/90 hover:border-primary/20 hover:-translate-y-2",
-    "before:absolute before:inset-0 before:bg-gradient-to-br before:from-primary/5 before:to-accent/5 before:rounded-lg before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-500",
+    "prize-card relative bg-gradient-to-br from-card/40 to-card/60 backdrop-blur-md border border-primary/20 text-center transition-all duration-700 ease-out shadow-2xl hover:shadow-3xl w-full min-h-[220px] xs:min-h-[200px] sm:min-h-[240px] md:min-h-[260px] lg:min-h-[280px] p-8 xs:p-6 sm:p-8 md:p-10",
+    "hover:bg-gradient-to-br hover:from-card/50 hover:to-card/70 hover:border-primary/30 hover:-translate-y-3 hover:scale-105",
+    "before:absolute before:inset-0 before:bg-gradient-to-br before:from-primary/10 before:to-accent/10 before:rounded-lg before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-700",
     elevation,
-    "group cursor-pointer"
+    "group cursor-pointer overflow-hidden"
     )}>
-    {/* Glow effect */}
-    <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 blur-xl" />
+    {/* Enhanced glow effect */}
+    <div className={cn("absolute inset-0 bg-gradient-to-br rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-700 -z-10 blur-2xl", glowColor || "from-primary/15 via-accent/10 to-primary/15")} />
 
-    <CardHeader className="pb-4 xs:pb-3 sm:pb-4 md:pb-6 relative z-10">
-      <div className="mx-auto bg-gradient-to-br from-card to-card/80 p-3 xs:p-2 sm:p-3 md:p-4 rounded-2xl border border-primary/15 shadow-lg w-20 h-20 xs:w-16 xs:h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-        <Trophy className={cn("trophy-icon w-10 h-10 xs:w-8 xs:h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 drop-shadow-sm", color)} strokeWidth={1.5} />
+    {/* Animated background pattern */}
+    <div className="absolute inset-0 opacity-5 group-hover:opacity-10 transition-opacity duration-700">
+      <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-primary/20 to-transparent animate-pulse" />
+    </div>
+
+    <CardHeader className="pb-6 xs:pb-4 sm:pb-6 md:pb-8 relative z-10">
+      <div className="mx-auto bg-gradient-to-br from-card/90 to-card p-4 xs:p-3 sm:p-4 md:p-5 rounded-3xl border border-primary/25 shadow-xl w-24 h-24 xs:w-20 xs:h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 flex items-center justify-center group-hover:scale-110 group-hover:rotate-12 transition-all duration-500">
+        <Trophy className={cn("trophy-icon w-12 h-12 xs:w-10 xs:h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 drop-shadow-lg", color)} strokeWidth={1.5} />
       </div>
     </CardHeader>
-    <CardContent className="pt-2 xs:pt-1 sm:pt-2 md:pt-3 relative z-10">
-      <CardTitle className={cn("font-headline text-lg xs:text-base sm:text-xl md:text-2xl leading-tight font-semibold", color)}>{place}</CardTitle>
-      <p className="prize-amount text-xl xs:text-lg sm:text-2xl md:text-3xl font-bold mt-2 xs:mt-1.5 sm:mt-2 md:mt-3 text-foreground leading-tight tracking-wide">{amount}</p>
+    <CardContent className="pt-3 xs:pt-2 sm:pt-3 md:pt-4 relative z-10">
+      <CardTitle className={cn("font-headline text-xl xs:text-lg sm:text-2xl md:text-3xl leading-tight font-bold tracking-wide", color)}>
+        {place}
+      </CardTitle>
+      <div className="mt-4 xs:mt-3 sm:mt-4 md:mt-5 flex justify-center">
+        <div className="flex items-center space-x-1 text-muted-foreground/60 group-hover:text-muted-foreground/80 transition-colors duration-500">
+          <div className="w-2 h-2 bg-primary/40 rounded-full animate-pulse" />
+          <div className="w-2 h-2 bg-primary/40 rounded-full animate-pulse delay-75" />
+          <div className="w-2 h-2 bg-primary/40 rounded-full animate-pulse delay-150" />
+        </div>
+      </div>
     </CardContent>
   </Card>
 );
@@ -34,24 +47,24 @@ const PrizesSection = () => {
     const prizesData = [
       {
         place: "1ère Place",
-        amount: eventSettings.prizes.first,
-        color: "text-yellow-400",
+        color: "text-yellow-400 drop-shadow-lg",
         order: "order-2 md:order-2",
-        elevation: "translate-y-0 scale-110 md:-translate-y-8 md:scale-110"
+        elevation: "translate-y-0 scale-110 md:-translate-y-12 md:scale-115",
+        glowColor: "from-yellow-400/20"
       },
       {
         place: "2ème Place",
-        amount: eventSettings.prizes.second,
-        color: "text-yellow-600",
+        color: "text-slate-400 drop-shadow-md",
         order: "order-1 md:order-1",
-        elevation: "translate-y-0 md:mt-8"
+        elevation: "translate-y-0 md:mt-12",
+        glowColor: "from-slate-400/15"
       },
       {
         place: "3ème Place",
-        amount: eventSettings.prizes.third,
-        color: "text-slate-300",
+        color: "text-amber-600 drop-shadow-md",
         order: "order-3 md:order-3",
-        elevation: "translate-y-0 md:mt-8"
+        elevation: "translate-y-0 md:mt-12",
+        glowColor: "from-amber-600/15"
       },
     ];
 
@@ -67,14 +80,19 @@ const PrizesSection = () => {
             Voici ce que les meilleures équipes remporteront.
           </p>
         </div>
-        <div className="mt-8 xs:mt-6 sm:mt-10 md:mt-12 grid grid-cols-1 xs:grid-cols-1 sm:grid-cols-3 gap-8 xs:gap-6 sm:gap-8 md:gap-12 lg:gap-16 max-w-6xl mx-auto items-center px-4 xs:px-2 sm:px-4">
+        <div className="mt-12 xs:mt-8 sm:mt-16 md:mt-20 grid grid-cols-1 xs:grid-cols-1 sm:grid-cols-3 gap-12 xs:gap-8 sm:gap-12 md:gap-16 lg:gap-20 max-w-7xl mx-auto items-center px-4 xs:px-2 sm:px-4 relative">
+          {/* Decorative background elements */}
+          <div className="absolute inset-0 opacity-30 pointer-events-none">
+            <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-primary/10 rounded-full blur-3xl animate-pulse" />
+            <div className="absolute bottom-1/4 right-1/4 w-40 h-40 bg-accent/10 rounded-full blur-3xl animate-pulse delay-1000" />
+          </div>
             {prizesData.map((prize) => (
                 <div key={prize.place} className={cn("flex justify-center", prize.order)}>
                     <PrizeCard
                         place={prize.place}
-                        amount={prize.amount}
                         color={prize.color}
                         elevation={prize.elevation}
+                        glowColor={prize.glowColor}
                     />
                 </div>
             ))}
