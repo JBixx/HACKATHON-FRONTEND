@@ -30,9 +30,9 @@ const defaultSettings: EventSettings = {
     countdownEnabled: true,
     currentRegistrations: 0,
     prizes: {
-    first: '150 000 FCFA',
-    second: '100 000 FCFA',
-    third: '50 000 FCFA',
+    first: '',
+    second: '',
+    third: '',
   },
 };
 
